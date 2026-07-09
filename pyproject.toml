@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perpetua"
+version = "0.1.0"
+description = "Forgetting-resistant, bounded, O(N) lifelong memory for agents — near-full recall at a fraction of the token cost, with correct handling of facts that change over a very long horizon."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Cognis Digital" }]
+keywords = ["memory", "lifelong-learning", "long-context", "agents", "llm",
+            "catastrophic-forgetting", "retrieval", "rag", "consolidation",
+            "content-addressable", "benchmark"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []   # pure stdlib by design — the core runs anywhere
+
+[project.optional-dependencies]
+dev = ["pytest"]
+plots = ["matplotlib"]
+
+[project.scripts]
+perpetua-bench = "perpetua.report:main"
+
+[tool.setuptools.packages.find]
+include = ["perpetua*"]
