@@ -1,32 +1,20 @@
-# Disclaimer & scope of claims
+# Disclaimer & Legal Notice
 
-perpetua is a research reference implementation. Please read the claims exactly
-as stated — they are deliberately narrow and fully reproducible.
+(c) 2026 Cognis Digital LLC (Wyoming, USA). All rights reserved.
+Licensed under the Cognis Open Collaboration License (COCL) v1.0 - see LICENSE.
 
-- **What is measured.** All benchmark numbers come from replaying a deterministic
-  synthetic stream (`LIFELONG-MEM`) and are reproducible with
-  `python -m perpetua.report`. The metrics are recall, answer accuracy (via a
-  deterministic answerer), work-token cost, peak context, and retrieval time.
+## No Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. IN NO EVENT SHALL Cognis Digital LLC, its members, or contributors BE LIABLE for any claim, loss, or damages (direct, indirect, incidental, consequential, or punitive) arising from or in connection with the Software or its use, even if advised of the possibility. You assume all risk and are solely responsible for your use.
 
-- **What the accuracy number means.** The default answerer (`MockLLM`) marks an
-  answer correct iff the gold fact appears in the context the agent assembled. It
-  therefore measures **memory quality — did the system surface the right fact —
-  not model reasoning.** Use the optional Ollama answerer for end-to-end
-  validation with a real model.
+## AI Output Notice
+AI/ML outputs are probabilistic and may be inaccurate, incomplete, biased, or fabricated ("hallucinations"). Verify independently before relying on them; do not use outputs as the sole basis for consequential decisions.
 
-- **The encoder is a stand-in.** The hashed bag-of-words embedding (inherited
-  from aleph-memory) is intentionally weak. The cost, bounded-growth, and
-  supersession results are encoder-independent. Raw retrieval recall would change
-  with a stronger encoder.
-
-- **No SOTA claims.** perpetua does **not** claim to beat full-context stuffing on
-  accuracy (full-context is the ceiling), and it is roughly **tied** with vanilla
-  RAG on token cost. Its honest wins are: ~332× cheaper than full-context at a
-  long horizon, and far higher accuracy than RAG on facts that change over time.
-
-- **Synthetic benchmark.** `LIFELONG-MEM` uses clean subject keys. Real dialogue
-  needs subject extraction from free text, which is out of scope here (see open
-  issues).
-
-Nothing in this project fabricates results, relabels baselines, or reports
-numbers it did not compute from a live run.
+## License Terms (COCL v1.0 summary)
+- **Source-available, not OSI open-source.** Free for **Non-Commercial Use** (personal, research, education, authorized security testing, <=30-day internal eval).
+- **Commercial Use requires a separate license** - contact licensing@cognis.digital.
+- Retain this notice, the LICENSE, and all attribution in copies/derivatives; mark modified files as changed.
+- **Contributions** are licensed inbound=outbound and grant Cognis a perpetual, sublicensable, relicensable license (enables dual-licensing).
+- Limited patent grant; terminates if you initiate patent litigation over the Software.
+- No trademark rights to "Cognis"/"Cognis Digital" beyond customary attribution.
+- License terminates on uncured breach (30 days). Full terms govern: see LICENSE.
+Questions: legal@cognis.digital - https://cognis.digital
